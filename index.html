@@ -75,6 +75,81 @@ body{perspective:1100px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.cast{gap:5vw;padding-bottom:105px}.person{width:40vw;height:390px}.person.second{transform:scale(.91)}.knife{right:-29%;top:45%}.second .knife{right:-32%}.arch{top:25%;height:45%}.title{top:4%}.subtitle{top:8%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* ===== Premium menu + upgraded CT-inspired scene ===== */
+.start{backdrop-filter:blur(8px);background:radial-gradient(ellipse at 50% 42%,rgba(20,67,66,.38),rgba(2,5,10,.94) 68%);overflow:hidden}
+.start:before,.start:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(67,255,210,.12);border-radius:50%;width:min(86vw,760px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 80px rgba(55,255,205,.06),inset 0 0 80px rgba(55,255,205,.035);animation:orbitPulse 7s ease-in-out infinite}
+.start:after{width:min(68vw,590px);border-color:rgba(255,98,200,.12);animation-delay:-3.5s}
+.start-card{position:relative;isolation:isolate;width:min(590px,91vw);padding:clamp(34px,6vw,58px) clamp(22px,5vw,52px) 28px;border:1px solid rgba(94,255,216,.48);border-radius:22px;background:linear-gradient(145deg,rgba(15,38,42,.94),rgba(5,12,19,.96) 58%,rgba(13,20,31,.94));box-shadow:0 25px 90px rgba(0,0,0,.58),0 0 34px rgba(47,255,204,.15),inset 0 1px rgba(255,255,255,.10);overflow:hidden;animation:cardArrival 1.2s cubic-bezier(.2,.8,.2,1) both}
+.start-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 15%,rgba(90,255,222,.09) 48%,transparent 72%);transform:translateX(-120%);animation:menuSweep 5s 1.2s ease-in-out infinite}
+.start-card:after{content:"";position:absolute;inset:8px;border:1px solid rgba(155,255,233,.10);border-radius:15px;pointer-events:none}
+.menu-orbit{position:absolute;z-index:-1;left:50%;top:50%;width:270px;height:270px;border:1px solid rgba(74,255,212,.13);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.orbit-two{width:330px;height:330px;border-color:rgba(255,98,200,.09);}
+.menu-emblem{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 15px;border:1px solid rgba(90,255,215,.55);border-radius:50%;color:#baffee;font-size:22px;text-shadow:0 0 18px #35ffc1;box-shadow:0 0 24px rgba(53,255,193,.2),inset 0 0 16px rgba(53,255,193,.12);animation:emblemGlow 3s ease-in-out infinite}
+.menu-kicker{font-size:9px;letter-spacing:.42em;color:#80cfc0;margin-bottom:18px}
+.menu-rule{height:1px;width:72%;margin:0 auto 22px;background:linear-gradient(90deg,transparent,rgba(66,255,211,.65),transparent);position:relative}
+.menu-rule span{position:absolute;width:6px;height:6px;border-radius:50%;background:#aaffeb;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px #35ffc1}
+.start-card h1{font-size:clamp(20px,4.8vw,35px);line-height:1.35;letter-spacing:.15em;margin:0 0 14px;color:#effffb;text-shadow:0 0 12px rgba(53,255,193,.48),0 0 32px rgba(53,255,193,.22);animation:titleShimmer 4s ease-in-out infinite}
+.start-card p{font-size:clamp(11px,2vw,13px);line-height:1.7;letter-spacing:.09em;color:#b1c9c6;margin:0 auto 28px;max-width:390px;min-height:22px;transition:opacity .25s}
+.menu-buttons{position:relative;z-index:2;gap:13px}
+.start-card button{position:relative;min-width:145px;border-radius:8px;padding:15px 23px;font-size:12px;letter-spacing:.2em;overflow:hidden;transition:transform .28s,box-shadow .28s,background .28s,border-color .28s}
+.start-card button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.18),transparent 75%);transform:translateX(-130%);transition:transform .55s}
+.start-card button:hover:before{transform:translateX(130%)}
+#yesButton{background:linear-gradient(135deg,rgba(41,255,197,.25),rgba(23,139,119,.16));border-color:#65ffda;color:#eafff9;box-shadow:0 0 22px rgba(47,255,204,.19),inset 0 0 15px rgba(47,255,204,.08)}
+#yesButton b{color:#ff8bd5;text-shadow:0 0 12px #ff62c8}
+#yesButton:hover{box-shadow:0 0 34px rgba(47,255,204,.42);transform:translateY(-3px) scale(1.04)}
+#noButton{border-color:rgba(190,213,213,.35);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.025));color:#c4d4d3}
+#noButton:hover{border-color:rgba(255,130,191,.65);box-shadow:0 0 24px rgba(255,98,200,.14);transform:translateY(-2px)}
+.menu-footnote{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:25px;font-size:8px;letter-spacing:.28em;color:rgba(164,205,197,.55)}
+.menu-footnote span{height:1px;width:24px;background:linear-gradient(90deg,transparent,rgba(83,255,215,.5))}
+.menu-footnote span:last-child{transform:rotate(180deg)}
+#yesButton.grow{border-radius:0;letter-spacing:.08em;text-shadow:0 3px 20px rgba(0,45,34,.2)}
+/* More dimensional character equipment */
+.person{filter:drop-shadow(0 24px 24px rgba(0,0,0,.78)) drop-shadow(0 0 12px rgba(71,220,193,.10))}
+.head{background:linear-gradient(105deg,#080f16 0%,#65777b 34%,#26363d 54%,#080e14 100%);box-shadow:inset -9px -7px 12px #05090d,inset 4px 0 8px rgba(186,225,217,.14),0 0 22px rgba(110,219,202,.16)}
+.torso{background:linear-gradient(100deg,#0b131a,#3d5057 28%,#1c3038 52%,#35464b 69%,#091118);box-shadow:inset 0 0 25px rgba(0,0,0,.7),0 0 0 1px rgba(157,220,208,.13)}
+.vest{position:absolute;z-index:5;top:29%;left:25%;width:50%;height:31%;clip-path:polygon(8% 0,92% 0,100% 90%,0 90%);border:1px solid rgba(176,218,207,.25);background:repeating-linear-gradient(90deg,rgba(5,12,17,.3) 0 12px,rgba(129,157,155,.13) 13px 15px),linear-gradient(100deg,#111d23,#526267 48%,#101a20);box-shadow:inset 0 0 16px #071016;z-index:5;pointer-events:none}
+.shoulder{position:absolute;top:27%;width:24%;height:13%;border-radius:12px 12px 5px 5px;background:linear-gradient(120deg,#0b1319,#637176 45%,#17242a);border:1px solid rgba(175,220,209,.24);z-index:4}
+.left-shoulder{left:8%;transform:rotate(15deg)}.right-shoulder{right:8%;transform:rotate(-15deg)}
+.belt{position:absolute;z-index:5;top:59%;left:24%;width:52%;height:4%;border-top:3px solid #647477;border-bottom:2px solid #0a1116;background:linear-gradient(90deg,#111a20,#455459,#111a20)}
+.pouches{position:absolute;z-index:6;top:54%;left:29%;width:42%;height:9%;display:flex;justify-content:space-between}
+.pouches i{display:block;width:27%;height:100%;border:1px solid rgba(173,211,200,.24);border-radius:3px;background:linear-gradient(100deg,#10191f,#526166,#111a20);box-shadow:inset 0 0 8px #080d12}
+.leg{background:linear-gradient(90deg,#080e14,#293941 35%,#4b585a 52%,#10191f);filter:drop-shadow(0 0 4px rgba(0,0,0,.5))}
+/* CT equipment stands are environmental decoration, not interactive objects. */
+.ct-rack{position:absolute;z-index:2;top:36%;width:clamp(115px,18vw,210px);opacity:0;animation:rackReveal 2s 2.2s forwards;filter:drop-shadow(0 0 16px rgba(75,225,200,.16))}
+.ct-rack-left{left:2.5%}.ct-rack-right{right:2.5%;transform:scaleX(-1)}
+.ct-rack svg{display:block;width:100%;height:auto;overflow:visible}
+.rack-rifle{fill:#18262d;stroke:#86b6ad;stroke-width:2;opacity:.82}
+.rack-line{fill:none;stroke:rgba(107,255,218,.28);stroke-width:1.5}
+.rack-label,.rack-caption{display:block;text-align:center;font-size:8px;letter-spacing:.25em;color:rgba(158,225,211,.55);text-shadow:0 0 10px rgba(53,255,193,.25)}
+.rack-caption{font-size:6px;letter-spacing:.3em;margin-top:6px;opacity:.6}
+.knife{width:clamp(115px,15vw,170px);height:clamp(95px,12vw,125px);filter:drop-shadow(0 0 9px rgba(72,255,198,.7)) drop-shadow(0 0 20px rgba(72,255,198,.22));}
+.second .knife{filter:drop-shadow(0 0 10px rgba(255,84,181,.72)) drop-shadow(0 0 22px rgba(91,129,255,.25))}
+.blade,.blade2{stroke-width:1.7}
+.knife svg path:last-child{stroke-width:2.6;filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+.nameplate{letter-spacing:.3em;text-shadow:0 0 7px #fff,0 0 18px var(--pink),0 0 38px var(--pink),0 0 65px rgba(255,98,200,.55)}
+@keyframes cardArrival{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes menuSweep{0%,60%,100%{transform:translateX(-120%)}78%{transform:translateX(120%)}}
+@keyframes orbitPulse{0%,100%{opacity:.35;scale:.96}50%{opacity:.8;scale:1.03}}
+@keyframes emblemGlow{0%,100%{box-shadow:0 0 18px rgba(53,255,193,.15),inset 0 0 12px rgba(53,255,193,.08);transform:rotate(0)}50%{box-shadow:0 0 30px rgba(53,255,193,.35),inset 0 0 18px rgba(53,255,193,.18);transform:rotate(12deg)}}
+@keyframes titleShimmer{0%,100%{text-shadow:0 0 12px rgba(53,255,193,.38)}50%{text-shadow:0 0 18px rgba(53,255,193,.75),0 0 38px rgba(53,255,193,.28)}}
+@keyframes rackReveal{from{opacity:0;transform:translateY(18px)}to{opacity:.72;transform:translateY(0)}}
+.ct-rack-right{animation-name:rackRevealRight}
+@keyframes rackRevealRight{from{opacity:0;transform:translateY(18px) scaleX(-1)}to{opacity:.72;transform:translateY(0) scaleX(-1)}}
+@media(max-width:700px){.ct-rack{top:28%;width:23vw;opacity:.45}.ct-rack-left{left:-3%}.ct-rack-right{right:-3%}.rack-label,.rack-caption{font-size:5px}.start-card{padding:32px 18px 24px}.menu-buttons{gap:9px}.start-card button{min-width:125px;padding:14px 15px}.menu-footnote{font-size:7px;letter-spacing:.18em}.person{width:40vw}.knife{width:clamp(90px,24vw,130px);height:90px}.nameplate{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.start-card,.menu-emblem,.start:before,.start:after{animation:none!important}}
+
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="moonlight"></div><div class="sky"></div><div class="arch"></div>
+  <div class="pillar left"></div><div class="pillar right"></div>
+  <div class="ct-rack ct-rack-left" aria-hidden="true">
+    <span class="rack-label">CT LOADOUT</span>
+    <svg viewBox="0 0 250 110"><g class="rack-rifle"><path d="M18 46h54l13-10h22l8 10h31l13-7h28v13h-35l-12 8h-29l-8-8H85l-8 10H60l-7-10H18z"/><path d="M101 57l18 0-5 28H96zM158 46h18v-8h-18z"/><path d="M20 43h40v-5H20z"/></g><path class="rack-line" d="M12 92h224"/></svg>
+    <span class="rack-caption">TAC5px}.person{width:40vw;height:390px}.person.second{transform:scale(.91)}.knife{right:-29%;top:45%}.second .knife{right:-32%}.arch{top:25%;height:45%}.title{top:4%}.subtitle{top:8%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
